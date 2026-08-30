@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defense Tech Investors — Tiered Universe</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  body{font-family:Inter,sans-serif;background:#0f172a;color:#e2e8f0}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .card{transition:all .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+  .core-ring{box-shadow:0 0 0 2px #f59e0b, 0 4px 16px rgba(245,158,11,.3)}
+</style>
+</head>
+<body class="min-h-screen">
+<!-- Header -->
+<div class="max-w-[1280px] mx-auto px-6 pt-8 pb-4">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-amber-400 flex items-center justify-center text-slate-900 font-black text-sm">DT</div>
+        <div class="text-xs mono tracking-widest text-slate-400 uppercase">Research / Defense Tech — Investor Tiering</div>
+      </div>
+      <h1 class="text-[28px] font-extrabold tracking-tight text-white mt-3 leading-none">Investor Universe — Tiered by Fit</h1>
+      <p class="text-sm text-slate-400 mt-2 max-w-[720px]">Tiering: <b class="text-slate-200">Defense conviction only</b> — all VCs are EC-approved to invest EU-wide, so geo filter removed. <b class="text-emerald-300">Tier 1 = Confirmed defense</b> × <b class="text-blue-300">Tier 2 = Possible / dual-use</b>. Nordics/Baltics HQ flagged ★ — closest proximity for outreach. Source: <span class="mono text-xs">investors_research.csv</span> (108 scanned — 7 excluded as public/home-biased). Excluded: <span class="text-slate-300">Tesi, Bpifrance, EIF, HTGF, Invest-NL, Innvierte (ES), UnternehmerTUM (UVC)</span>.</p>
+    </div>
+    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 flex gap-2">
+      <div class="text-center px-3">
+        <div class="text-[11px] mono tracking-widest text-slate-400 uppercase">Scanned</div>
+        <div class="text-xl font-extrabold text-white">108</div>
+      </div>
+      <div class="w-px bg-slate-700"></div>
+      <div class="text-center px-3">
+        <div class="text-[11px] mono tracking-widest text-slate-400 uppercase">Actionable</div>
+        <div class="text-xl font-extrabold text-amber-400">33</div>
+        <div class="text-[10px] text-slate-400">T1 + T2</div>
+      </div>
+      <div class="w-px bg-slate-700"></div>
+      <div class="text-center px-3">
+        <div class="text-[11px] mono tracking-widest text-slate-400 uppercase">Excluded</div>
+        <div class="text-xl font-bold text-slate-400">7</div>
+        <div class="text-[10px] text-slate-500">public/home-biased</div>
+      </div>
+      <div class="w-px bg-slate-700"></div>
+      <div class="text-center px-3">
+        <div class="text-[11px] mono tracking-widest text-slate-400 uppercase">Non-defense</div>
+        <div class="text-xl font-bold text-slate-500">68</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier summary bar -->
+  <div class="grid grid-cols-3 gap-3 mt-6">
+    <div class="rounded-xl border-2 p-4" style="background:#065f46;border-color:#10b981">
+      <div class="text-xs font-bold tracking-widest uppercase text-emerald-200">Tier 1 — Confirmed Defense</div>
+      <div class="text-3xl font-black text-white mt-1">13 <span class="text-sm font-semibold text-emerald-200">funds</span></div>
+      <div class="text-xs text-emerald-100 mt-1 leading-tight">All confirmed defense investors<br><span class="opacity-80">1× ★ Nordics/Baltics — incl. Global CVCs</span></div>
+      <div class="mt-2 text-[11px] mono text-emerald-200">39% of actionable</div>
+    </div>
+    <div class="rounded-xl border p-4" style="background:#1e3a5f;border-color:#60a5fa">
+      <div class="text-xs font-bold tracking-widest uppercase text-blue-200">Tier 2 — Possible / Dual-Use</div>
+      <div class="text-3xl font-black text-white mt-1">20 <span class="text-sm font-semibold text-blue-200">funds</span></div>
+      <div class="text-xs text-blue-100 mt-1 leading-tight">Dual-use / defense-adjacent<br><span class="opacity-80">4× ★ Nordics/Baltics — warm but not explicit</span></div>
+      <div class="mt-2 text-[11px] mono text-blue-200">61% of actionable</div>
+    </div>
+    <div class="rounded-xl border p-4 bg-slate-900 border-slate-600 border-dashed">
+      <div class="text-xs font-bold tracking-widest uppercase text-slate-400">Excluded — Public</div>
+      <div class="text-3xl font-black text-slate-300 mt-1">7 <span class="text-sm font-semibold text-slate-400">vehicles</span></div>
+      <div class="text-xs text-slate-400 mt-1 leading-tight">Home-biased / FoF-only / non-direct<br><span class="opacity-80">Not actionable</span></div>
+      <div class="mt-2 text-[11px] mono text-slate-500">Tesi, Bpifrance, EIF, HTGF, Invest-NL, Innvierte, UVC</div>
+    </div>
+  </div>
+  <div class="mt-3 flex items-center gap-2 text-xs">
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400 text-slate-900 font-bold"><span class="w-2 h-2 rounded-full bg-slate-900"></span> ★ Nordics/Baltics HQ — closest proximity</span>
+    <span class="text-slate-400">5 funds total (1 in T1, 4 in T2) · Hover any card for thesis & ticket.</span>
+    <span class="ml-auto mono text-[11px] text-slate-500">All EC-approved for EU-wide investment — no geo filter</span>
+  </div>
+</div>
+
+<!-- Two tiers — defense conviction only -->
+<div class="max-w-[1280px] mx-auto px-6 mt-2">
+  <div class="rounded-2xl bg-slate-800 border border-slate-700 overflow-hidden">
+    <div class="grid grid-cols-2 gap-px bg-slate-700">
+      <!-- T1 -->
+      <div class="bg-emerald-950/40 p-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-black">1</span>
+            <span class="font-bold text-emerald-200 text-sm">TIER 1 — Confirmed Defense</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500 text-white font-bold">13</span>
+          </div>
+          <span class="text-[10px] mono tracking-widest text-emerald-300/70 uppercase">★ Outreach priority</span>
+        </div>
+        <div class="text-[11px] mono text-emerald-300/60 mt-1">Explicit defense / dual-use mandate · All EC-approved for EU</div>
+        <div id="tier1" class="grid grid-cols-1 gap-2 mt-3"></div>
+      </div>
+      <!-- T2 -->
+      <div class="bg-blue-950/30 p-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-black">2</span>
+            <span class="font-bold text-blue-200 text-sm">TIER 2 — Possible / Dual-Use</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500 text-white font-bold">20</span>
+          </div>
+          <span class="text-[10px] mono tracking-widest text-blue-300/70 uppercase">Strong pipeline</span>
+        </div>
+        <div class="text-[11px] mono text-blue-300/60 mt-1">Defense-adjacent / dual-use potential · No explicit thesis</div>
+        <div id="tier2" class="grid grid-cols-1 gap-2 mt-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proximity callout -->
+  <div class="mt-4 rounded-xl bg-amber-400 text-slate-900 px-4 py-3 flex flex-wrap items-center gap-3">
+    <div class="text-sm leading-tight">
+      <b>Prioritization:</b> within each tier, contact <span class="px-1.5 py-0.5 bg-slate-900 text-amber-400 rounded font-bold mono text-xs">★ NORDICS/BALTICS</span> first — then the rest. T1 outranks T2.
+    </div>
+    <div class="ml-auto flex gap-2 text-xs">
+      <span class="px-3 py-1.5 bg-slate-900 text-white rounded-full font-bold">T1 ★: Nordic Alpha (DK)</span>
+      <span class="px-3 py-1.5 bg-white text-slate-900 rounded-full font-bold border border-slate-900/10">T2 ★: Butterfly (FI), 55North (DK), APEX (CEE+Nordics), Industrifonden (SE)</span>
+    </div>
+  </div>
+
+  <!-- Excluded vehicles -->
+  <div class="mt-3 rounded-xl border border-dashed border-slate-600 bg-slate-900 px-4 py-3">
+    <div class="text-xs font-bold tracking-widest uppercase text-slate-400">Excluded — Public / Home-Biased Vehicles (not actionable) — 7</div>
+    <div id="excluded" class="grid grid-cols-3 gap-2 mt-2"></div>
+    <div class="text-[11px] mono text-slate-500 mt-2">Rationale: EIF = FoF (no direct); Tesi/Bpifrance/HTGF/Invest-NL/Innvierte = national mandate, co-invest/home-country biased; UnternehmerTUM (UVC) = university-anchored vehicle.</div>
+  </div>
+
+  <!-- Table view toggle -->
+  <div class="mt-6 flex items-center gap-3">
+    <h2 class="font-bold text-white">Full ranked list</h2>
+    <span class="text-xs mono text-slate-400">Sorted Tier → Nordics/Baltics first → A-Z</span>
+    <div class="ml-auto flex gap-2">
+      <input id="search" placeholder="Filter by name, geo, thesis…" class="bg-slate-800 border border-slate-700 rounded-full px-4 py-1.5 text-sm w-[300px] placeholder:text-slate-500 focus:outline-none focus:border-amber-400">
+      <button onclick="exportCSV()" class="px-4 py-1.5 rounded-full bg-slate-700 text-white text-xs font-bold hover:bg-slate-600">Export filtered CSV</button>
+    </div>
+  </div>
+  <div class="mt-3 rounded-xl overflow-hidden border border-slate-700">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-800 text-[11px] mono tracking-widest uppercase text-slate-400">
+        <tr><th class="text-left px-3 py-2">Tier</th><th class="text-left px-3 py-2">Investor</th><th class="text-left px-3 py-2">Geo Focus</th><th class="text-left px-3 py-2">Stage / Ticket</th><th class="text-left px-3 py-2">Defense Thesis</th></tr>
+      </thead>
+      <tbody id="tableBody" class="divide-y divide-slate-700/50 bg-slate-900"></tbody>
+    </table>
+  </div>
+  <div class="text-[11px] mono text-slate-500 mt-2">Excludes 68 non-defense / trade bodies (Invest Europe, TechTour) + 7 public/home-biased shown separately. No geo filter — all VCs EC-approved for EU. Actionable universe = 33 funds (13 + 20).</div>
+  <div class="h-10"></div>
+</div>
+
+<div id="tip" class="fixed hidden z-50 max-w-[380px] rounded-xl bg-slate-900 border border-slate-600 shadow-2xl p-3 text-xs leading-relaxed pointer-events-none"></div>
+
+<script>
+const excludedData = [
+  {name:"EIF (European Investment Fund)", geo:"EU-wide", stage:"Fund of funds; all stages", reason:"Fund-of-funds — no direct investments. Backs defense/dual-use funds indirectly.", def:"Yes"},
+  {name:"Tesi (Finnish Industry Investment)", geo:"Finland", stage:"Fund of funds; all stages", reason:"Finnish gov FoF — home-biased, backs funds not direct LT deals.", def:"Yes"},
+  {name:"Bpifrance", geo:"France (sovereign fund)", stage:"Seed–growth; direct + FoF; min €10M direct", reason:"French sovereign — mandated to French companies; direct outside FR rare/co-invest only.", def:"Yes"},
+  {name:"High-Tech Gründerfonds", geo:"Germany", stage:"Pre-seed/seed; €500K-€1M", reason:"German gov-backed — Germany-anchored, home-country focused.", def:"Yes"},
+  {name:"Invest-NL", geo:"Netherlands", stage:"Fund of funds; early–growth", reason:"Dutch gov FoF — home-biased, NL mandate.", def:"Yes"},
+  {name:"Innvierte Economía Sostenible", geo:"Spain (CDTI public fund)", stage:"Early–growth", reason:"Spanish public body (CDTI) — Spanish companies only.", def:"Yes"},
+  {name:"UnternehmerTUM (UVC)", geo:"Germany (Munich)", stage:"Pre-seed–Series B; €0.5-€5M", reason:"University-anchored (TUM) — Munich ecosystem vehicle, not independent VC.", def:"Possible"},
+];
+const data = [
+  // Tier 1 — Confirmed defense (11 + 2 former T3 Global = 13)
+  {tier:1, name:"NATO Innovation Fund", geo:"24 NATO Allied nations (HQ Netherlands; offices Warsaw, London)", stage:"Seed–Series B, €1-15M (up to €25M)", defense:"By definition: multi-sovereign VC (€1B+) for defense, security, resilience.", def:"Yes", core:false, note:"NATO HQ, Warsaw office — very relevant for Baltics"},
+  {tier:1, name:"Join Capital", geo:"Europe & NATO-aligned (HQ Berlin; London, Milan)", stage:"Pre-Seed–Series A, €1-5M", defense:"Explicit core: defense, surveillance, intelligence, space — backed by NATO Innovation Fund. Fund III €235M.", def:"Yes", core:false},
+  {tier:1, name:"Lakestar", geo:"Europe-wide + Israel (HQ Zurich; Berlin, London, Amsterdam, NYC)", stage:"Pre-Seed–Growth, €500K-€50M+", defense:"Resilience I ($300M) targets dual-use & defense: autonomous systems, drones, missile, space, maritime.", def:"Yes", core:false},
+  {tier:1, name:"Marathon VC", geo:"Greece / Southern Europe (HQ Athens)", stage:"Seed, €500K-€1.5M", defense:"Fund III explicitly targets defense tech as core sector.", def:"Yes", core:false},
+  {tier:1, name:"Nordic Alpha Partners", geo:"Denmark", stage:"Series A-B; €5-15M", defense:"Industrial tech, manufacturing, automation — defense-relevant industrial base.", def:"Yes", core:true},
+  {tier:1, name:"eCAPITAL", geo:"Germany (Münster)", stage:"Seed–Series B; €1-10M", defense:"Deeptech, cybersecurity, AI, autonomous; explicit defense interest.", def:"Yes", core:false},
+  {tier:1, name:"Sprind", geo:"Germany", stage:"Pre-seed/seed; €1-3M", defense:"German gov deep tech; explicit dual-use/defense-relevant.", def:"Yes", core:false},
+  {tier:1, name:"Imec.Xpand", geo:"Belgium", stage:"Seed–Series A; €1-5M", defense:"Semiconductor/chip design — defense microelectronics.", def:"Yes", core:false},
+  {tier:1, name:"Finindus", geo:"Belgium", stage:"Growth; €5-20M", defense:"Industrial tech, advanced materials, photonics; defense apps.", def:"Yes", core:false},
+  {tier:1, name:"Atlantic Bridge", geo:"Ireland (Dublin/London)", stage:"Series B–growth; €10-20M", defense:"Semis (Movidius/Intel, Decawave/Qorvo, NUVIA/Qualcomm); dual-use sensing.", def:"Yes", core:false},
+  {tier:1, name:"SETT", geo:"Spain", stage:"Early–growth", defense:"Spanish gov strategic tech fund; explicit defense/dual-use mandate.", def:"Yes", core:false},
+  {tier:1, name:"Applied Ventures", geo:"Global (semiconductor value chain)", stage:"Stage agnostic; up to $100M/yr", defense:"Applied Materials — major defense supplier; defense-adjacent semis.", def:"Yes", core:false},
+  {tier:1, name:"Robert Bosch Venture Capital", geo:"Germany / Global", stage:"Series A-B; up to €25M", defense:"Bosch CVC; industrial IoT, autonomous, cybersecurity — defense-relevant.", def:"Yes", core:false},
+  // Tier 2 — Possible / dual-use (21 - UVC = 20)
+  {tier:2, name:"Butterfly Ventures", geo:"Nordics & Baltics (Finland HQ)", stage:"Pre-seed/seed; €25K-€5M", defense:"Deep tech, hardware, HW-interfacing SW.", def:"Possible", core:true},
+  {tier:2, name:"55North", geo:"Denmark / Europe (75% EU, 25% Nordics)", stage:"All stages; €134M first close, target €300M", defense:"Quantum tech — dual-use (crypto, sensing, defense comms).", def:"Possible", core:true},
+  {tier:2, name:"Industrifonden", geo:"Sweden", stage:"Seed–growth; €1-20M", defense:"Industrial tech, manufacturing; defense-relevant.", def:"Possible", core:true},
+  {tier:2, name:"APEX Ventures", geo:"Austria (DACH, CEE, Nordics)", stage:"Seed–Series A; €0.5-€2.5M", defense:"Deep tech incl. AI, cryogenics, photonics.", def:"Possible", core:true},
+  {tier:2, name:"360 Capital", geo:"Italy & France, pan-European", stage:"Pre-seed–Series B; €2-10M", defense:"MBDA (missile systems) is LP; cybersecurity via Poli360.", def:"Possible", core:false},
+  {tier:2, name:"Amadeus Capital Partners", geo:"UK (Cambridge/London/Oxford)", stage:"Seed–growth; £250K-£10M", defense:"Autonomous systems, cybersecurity, quantum.", def:"Possible", core:false},
+  {tier:2, name:"Armilar Venture Partners", geo:"Portugal & Iberia, pan-European", stage:"Seed–Series A; €0.5-€3M", defense:"Cybersecurity, space, AI; deep tech.", def:"Possible", core:false},
+  {tier:2, name:"BeAble Capital", geo:"Spain (Madrid)", stage:"Seed–Series A; €1-5M", defense:"Deeptech incl. advanced materials, photonics.", def:"Possible", core:false},
+  {tier:2, name:"EarlyBird", geo:"Germany", stage:"Seed–Series B", defense:"German industrial/deeptech; defense-adjacent.", def:"Possible", core:false},
+  {tier:2, name:"Elaia Partners", geo:"France (Paris)", stage:"Seed–Series B; €1-10M", defense:"Deeptech, AI, cybersecurity; defense-adjacent.", def:"Possible", core:false},
+  {tier:2, name:"Exergon", geo:"Italy", stage:"Seed–Series A", defense:"Deeptech; industrial applications.", def:"Possible", core:false},
+  {tier:2, name:"Innovation Industries", geo:"Netherlands", stage:"Seed–Series B; €1-10M", defense:"Deep tech, photonics, semis; dual-use.", def:"Possible", core:false},
+  {tier:2, name:"Jolt Capital", geo:"Europe (80%), primarily France", stage:"Growth, €10-50M (up to €100M)", defense:"Photonics, cybersecurity, semis, advanced materials, sensors — dual-use.", def:"Possible", core:false},
+  {tier:2, name:"LIFTT", geo:"Italy (Turin), pan-European", stage:"Pre-Seed–Series B, €100K-€5M", defense:"Critical resources, energy security, semis, quantum.", def:"Possible", core:false},
+  {tier:2, name:"Matterwave Ventures", geo:"Pan-European (HQ Munich; ~12 EU countries)", stage:"Seed–Series A, €1-4M (up to €10M)", defense:"Industrial deep tech, sovereign EU industry, quantum, robotics.", def:"Possible", core:false},
+  {tier:2, name:"OTB Ventures", geo:"Central/Eastern Europe", stage:"Seed–Series B", defense:"Deeptech, cybersecurity, enterprise AI.", def:"Possible", core:false},
+  {tier:2, name:"Redalpine", geo:"Switzerland (Zurich)", stage:"Seed–Series B; €1-10M", defense:"Deep tech, bio, climate; dual-use potential.", def:"Possible", core:false},
+  {tier:2, name:"Seventure Partners", geo:"France", stage:"Seed–Series B", defense:"Deep tech, life sciences, AI; defense-adjacent.", def:"Possible", core:false},
+  {tier:2, name:"VSquared Ventures", geo:"Austria", stage:"Seed–Series A; €0.5-€2.5M", defense:"Deeptech, physics-based, photonics.", def:"Possible", core:false},
+  {tier:2, name:"xista science ventures", geo:"Austria", stage:"Seed–Series A; €0.5-€2M", defense:"Science-based deep tech.", def:"Possible", core:false},
+];
+
+function cardHTML(d){
+  const tierColor = d.tier===1 ? 'border-emerald-500/50 bg-slate-900' : d.tier===2 ? 'border-blue-500/30 bg-slate-900' : 'border-slate-600 bg-slate-900';
+  const badge = d.tier===1 ? 'bg-emerald-500 text-white' : d.tier===2 ? 'bg-blue-500 text-white' : 'bg-slate-500 text-white';
+  const core = d.core ? 'core-ring' : '';
+  const star = d.core ? '<span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-[11px] font-black">★</span>' : '';
+  return `<div class="card relative rounded-xl border px-3 py-2.5 ${tierColor} ${core}" data-name="${d.name.toLowerCase()}" data-geo="${d.geo.toLowerCase()}" data-def="${d.defense.toLowerCase()}">
+    ${star}
+    <div class="flex items-start justify-between gap-2">
+      <div class="font-semibold text-white text-[13px] leading-tight">${d.name}</div>
+      <span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded-full font-bold mono ${badge}">${d.def}</span>
+    </div>
+    <div class="text-[11px] text-slate-400 mono mt-1 leading-tight">${d.geo}</div>
+    <div class="text-[11px] text-slate-500 mt-1 leading-tight">${d.stage}</div>
+  </div>`;
+}
+
+function excludedCardHTML(d){
+  return `<div class="rounded-xl border border-slate-600 bg-slate-800/60 px-3 py-2.5 opacity-60">
+    <div class="flex items-start justify-between gap-2">
+      <div class="font-semibold text-slate-300 text-[13px] leading-tight line-through decoration-slate-500">${d.name}</div>
+      <span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded-full font-bold mono bg-slate-600 text-slate-300">EXCLUDED</span>
+    </div>
+    <div class="text-[11px] text-slate-500 mono mt-1 leading-tight">${d.geo} · ${d.stage}</div>
+    <div class="text-[11px] text-amber-300/70 mt-1 leading-tight">↳ ${d.reason}</div>
+  </div>`;
+}
+function renderExcluded(filter=""){
+  const f = filter.toLowerCase();
+  const match = d => !f || d.name.toLowerCase().includes(f) || d.geo.toLowerCase().includes(f) || d.reason.toLowerCase().includes(f);
+  const list = excludedData.filter(match);
+  document.getElementById('excluded').innerHTML = list.map(excludedCardHTML).join('') || '<div class="text-xs mono text-slate-500 py-2">No match</div>';
+}
+function renderQuadrants(filter=""){
+  const f = filter.toLowerCase();
+  const match = d => !f || d.name.toLowerCase().includes(f) || d.geo.toLowerCase().includes(f) || d.defense.toLowerCase().includes(f);
+  const t1 = data.filter(d=>d.tier===1 && match(d)).sort((a,b)=> (b.core-a.core) || a.name.localeCompare(b.name));
+  const t2 = data.filter(d=>d.tier===2 && match(d)).sort((a,b)=> (b.core-a.core) || a.name.localeCompare(b.name));
+  document.getElementById('tier1').innerHTML = t1.map(cardHTML).join('') || '<div class="text-xs mono text-slate-500 py-4 text-center">No match</div>';
+  document.getElementById('tier2').innerHTML = t2.map(cardHTML).join('') || '<div class="text-xs mono text-slate-500 py-4 text-center">No match</div>';
+  renderExcluded(filter);
+  renderTable(f);
+  bindTips();
+}
+
+function renderTable(f){
+  const rows = data.filter(d=> !f || d.name.toLowerCase().includes(f) || d.geo.toLowerCase().includes(f) || d.defense.toLowerCase().includes(f))
+    .sort((a,b)=> a.tier-b.tier || b.core-a.core || a.name.localeCompare(b.name));
+  const colors = {1:'bg-emerald-500',2:'bg-blue-500',3:'bg-amber-500'};
+  document.getElementById('tableBody').innerHTML = rows.map(d=>`
+    <tr class="hover:bg-slate-800/60">
+      <td class="px-3 py-2"><span class="inline-flex items-center gap-1.5"><span class="w-6 h-6 rounded-full ${colors[d.tier]} text-white flex items-center justify-center text-xs font-black">${d.tier}</span>${d.core?'<span class="text-amber-400">★</span>':''}</span></td>
+      <td class="px-3 py-2 font-semibold text-white">${d.name}</td>
+      <td class="px-3 py-2 text-slate-300 text-xs">${d.geo}</td>
+      <td class="px-3 py-2 text-slate-400 text-xs">${d.stage}</td>
+      <td class="px-3 py-2 text-slate-300 text-xs">${d.defense}</td>
+    </tr>
+  `).join('');
+}
+
+function bindTips(){
+  const tip=document.getElementById('tip');
+  document.querySelectorAll('.card').forEach(el=>{
+    el.addEventListener('mouseenter', e=>{
+      const name=el.querySelector('.font-semibold').innerText;
+      const d=data.find(x=>x.name===name);
+      tip.innerHTML=`<div class="font-bold text-white">${d.name} ${d.core?'<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-900 text-[10px]">★ NORDICS/BALTICS</span>':''}</div>
+        <div class="mono text-slate-400 mt-1">${d.geo} · ${d.stage}</div>
+        <div class="mt-2 text-slate-200"><b class="text-white">${d.def}:</b> ${d.defense}</div>
+        ${d.note?'<div class="mt-1 text-amber-300">→ '+d.note+'</div>':''}`;
+      tip.classList.remove('hidden');
+    });
+    el.addEventListener('mousemove', e=>{ tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px'; });
+    el.addEventListener('mouseleave', ()=> tip.classList.add('hidden'));
+  });
+}
+
+document.getElementById('search').addEventListener('input', e=> renderQuadrants(e.target.value));
+
+function exportCSV(){
+  const rows=[["Tier","Investor","Geo Focus","Stage / Ticket","Defense Thesis","Nordics/Baltics"]];
+  data.filter(d=>{
+    const f=document.getElementById('search').value.toLowerCase();
+    return !f || d.name.toLowerCase().includes(f) || d.geo.toLowerCase().includes(f) || d.defense.toLowerCase().includes(f);
+  }).sort((a,b)=>a.tier-b.tier||b.core-a.core||a.name.localeCompare(b.name))
+    .forEach(d=> rows.push([d.tier, d.name, d.geo, d.stage, d.defense, d.core?"YES":""]));
+  const csv=rows.map(r=> r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='investors_tiered_filtered.csv'; a.click();
+}
+
+renderQuadrants();
+</script>
+</body>
+</html>
